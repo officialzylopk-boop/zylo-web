@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order | Zylo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<head>
+    <!-- SEO Tags -->
+    <meta name="description" content="Zylo offers premium handcrafted soap collections and skincare items. Buy luxury skincare online.">
+    <meta name="keywords" content="Zylo, Handcrafted Soap, Luxury Skincare, Natural Soap, Bulk Skincare Dealer, Organic Beauty">
+    <meta name="author" content="Zylo">
+    
+    <!-- Open Graph (Social Media Sharing ke liye) -->
+    <meta property="og:title" content="Zylo | Premium Soap & Skincare">
+    <meta property="og:description" content="Discover our luxury soap collection. Handcrafted for your daily refreshment.">
+    <meta property="og:type" content="website">
+</head>
+<body class="bg-stone-50 p-6">
+    <div class="max-w-md mx-auto bg-white p-8 rounded-3xl border border-stone-200 mt-20 text-center shadow-sm">
+        <h1 class="text-2xl font-bold mb-6 text-stone-900">Track Your Order</h1>
+        <input type="text" id="track-id-input" placeholder="Enter Tracking ID" class="w-full p-3 border border-stone-300 rounded-xl mb-4 focus:outline-none focus:border-amber-700">
+        <button onclick="trackOrder()" class="w-full bg-stone-900 hover:bg-amber-800 text-white py-3 rounded-xl font-bold transition-all">Track Now</button>
+        
+        <div id="status-result" class="mt-6 p-4 bg-stone-100 rounded-xl hidden">
+            <p class="text-sm text-stone-600">Order Status: <span id="status-display" class="font-bold text-amber-800"></span></p>
+        </div>
+    </div>
+<script>
+    // Mobile Menu Toggle Script
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.onclick = () => menu.classList.toggle('hidden');
+</script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        
+        // Aapka Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyBPbb16mw5koowrJaPA4D6MG-Yyrg9_liI",
+            authDomain: "zylo-store.firebaseapp.com",
+            databaseURL: "https://zylo-store-default-rtdb.firebaseio.com",
+            projectId: "zylo-store",
+            storageBucket: "zylo-store.firebasestorage.app",
+            messagingSenderId: "89360576006",
+            appId: "1:89360576006:web:3f9168edc387e93e101d87"
+        };
+        
+        const db = getDatabase(initializeApp(firebaseConfig));
+        
+        window.trackOrder = async () => {
+            const id = document.getElementById('track-id-input').value.trim();
+            if (!id) { alert("Please enter a Tracking ID"); return; }
+            
+            try {
+                const snapshot = await get(ref(db, 'soap_orders/' + id));
+                if (snapshot.exists()) {
+                    const data = snapshot.val();
+                    document.getElementById('status-result').classList.remove('hidden');
+                    const statusSpan = document.getElementById('status-display');
+                    statusSpan.innerText = data.status;
+                    
+                    // Status ke hisaab se rang badalna
+                    if(data.status === 'Pending') statusSpan.className = "font-bold text-amber-600";
+                    else if(data.status === 'Shipped') statusSpan.className = "font-bold text-blue-600";
+                    else if(data.status === 'Delivered') statusSpan.className = "font-bold text-emerald-600";
+                } else {
+                    alert("Invalid Tracking ID! Sahi ID check karein.");
+                }
+            } catch(error) {
+                console.error(error);
+                alert("Error fetching data!");
+            }
+        };
+    </script>
+</body>
+</html>

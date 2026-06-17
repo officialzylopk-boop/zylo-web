@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wholesale Order | Zylo Glow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #ffffff; color: #1a1a1a; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-4 md:p-10">
+
+    <!-- Header -->
+    <header class="max-w-xl w-full flex justify-between items-center mb-12">
+        <a href="index.html" class="text-[10px] font-bold uppercase tracking-widest text-stone-400 hover:text-black transition">← Back to Home</a>
+        <h1 class="text-sm font-bold tracking-widest">ZYLO GLOW</h1>
+    </header>
+
+    <!-- Main Form Card -->
+    <main class="max-w-xl w-full">
+        <h2 class="text-3xl font-bold mb-8">Wholesale Order</h2>
+        
+        <form id="wholesaleForm" class="space-y-6">
+            <!-- Shop Name -->
+            <div>
+                <label class="block text-[10px] uppercase font-bold text-stone-500 mb-2">Shop Name</label>
+                <input type="text" id="shopName" required placeholder="Enter your shop name" class="w-full border-b border-stone-200 py-3 text-sm focus:border-black outline-none transition">
+            </div>
+
+            <!-- Collection -->
+            <div>
+                <label class="block text-[10px] uppercase font-bold text-stone-500 mb-2">Select Collection</label>
+                <select id="productSelect" class="w-full border-b border-stone-200 py-3 text-sm focus:border-black outline-none transition cursor-pointer bg-transparent">
+                    <option value="Lavender Bliss">Lavender Bliss</option>
+                    <option value="Tea Tree & Mint">Tea Tree & Mint</option>
+                    <option value="Saffron Infusion">Saffron Infusion</option>
+                </select>
+            </div>
+
+            <!-- Quantity -->
+            <div>
+                <label class="block text-[10px] uppercase font-bold text-stone-500 mb-2">Cartons (Min 10)</label>
+                <input type="number" id="cartonQty" required min="10" placeholder="10" class="w-full border-b border-stone-200 py-3 text-sm focus:border-black outline-none transition">
+            </div>
+
+            <!-- Total Price -->
+            <div class="flex justify-between items-center pt-4">
+                <span class="text-xs font-bold text-stone-400">ESTIMATED TOTAL</span>
+                <span id="finalTotal" class="text-xl font-bold">Rs. 0</span>
+            </div>
+
+            <button type="submit" class="w-full bg-black text-white py-4 rounded-lg font-bold text-xs uppercase tracking-widest hover:bg-stone-800 transition mt-4">
+                Send Order to WhatsApp
+            </button>
+        </form>
+    </main>
+
+    <script>
+        const qtyIn = document.getElementById('cartonQty');
+        const totalDisp = document.getElementById('finalTotal');
+        const pricePerCarton = 5000;
+
+        qtyIn.oninput = () => {
+            const total = qtyIn.value * pricePerCarton;
+            totalDisp.innerText = `Rs. ${total.toLocaleString()}`;
+        };
+
+        document.getElementById('wholesaleForm').onsubmit = (e) => {
+            e.preventDefault();
+            const shop = document.getElementById('shopName').value;
+            const product = document.getElementById('productSelect').value;
+            const qty = qtyIn.value;
+            const total = totalDisp.innerText;
+
+            const message = `*ZYLO WHOLESALE ORDER*%0A%0AShop: ${shop}%0AProduct: ${product}%0ACartons: ${qty}%0ATotal: ${total}`;
+            
+            // Yahan apna number daalein
+            const whatsappNumber = "923001234567"; 
+            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+        };
+    </script>
+</body>
+</html>

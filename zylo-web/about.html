@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Zylo Soaps</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;450;600&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Plus Jakarta Sans', sans-serif; } .serif-font { font-family: 'Playfair Display', serif; }</style>
+<head>
+    <!-- SEO Tags -->
+    <meta name="description" content="Zylo offers premium handcrafted soap collections and skincare items. Buy luxury skincare online.">
+    <meta name="keywords" content="Zylo, Handcrafted Soap, Luxury Skincare, Natural Soap, Bulk Skincare Dealer, Organic Beauty">
+    <meta name="author" content="Zylo">
+    
+    <!-- Open Graph (Social Media Sharing ke liye) -->
+    <meta property="og:title" content="Zylo | Premium Soap & Skincare">
+    <meta property="og:description" content="Discover our luxury soap collection. Handcrafted for your daily refreshment.">
+    <meta property="og:type" content="website">
+</head>
+</head>
+<body class="bg-stone-50 text-stone-850 antialiased pb-12">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/70 border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        
+        <!-- Logo -->
+        <a href="index.html" class="text-3xl font-bold tracking-widest text-stone-900">ZYLO</a>
+
+        <!-- Desktop Menu (Hidden on Mobile) -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+            <a href="index.html" class="hover:text-amber-800">Home</a>
+            <a href="produce.html" class="hover:text-amber-800">Our Products</a>
+            <a href="about.html" class="hover:text-amber-800">Our Story</a>
+            <a href="checkout.html" class="hover:text-amber-800">Checkout</a>
+            <a href="wholesale.html" class="hover:text-amber-800">Wholesale</a>
+            <a href="track.html" class="bg-amber-800 text-white px-4 py-2 rounded-lg hover:bg-stone-900">Track</a>
+        </nav>
+
+        <!-- Mobile Menu Button (Visible only on Mobile) -->
+        <button id="menu-btn" class="md:hidden p-2 text-stone-900">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+
+        <!-- Mobile Menu Dropdown (Initially Hidden) -->
+        <div id="mobile-menu" class="hidden absolute top-20 left-0 w-full bg-white border-b border-stone-200 p-6 flex-col gap-4 shadow-xl">
+            <a href="index.html" class="block py-2">Home</a>
+            <a href="produce.html" class="block py-2">Our Products</a>
+            <a href="about.html" class="block py-2">Our Story</a>
+            <a href="checkout.html" class="block py-2">Checkout</a>
+            <a href="wholesale.html" class="block py-2">Wholesale</a>
+            <a href="track.html" class="block py-2 bg-amber-800 text-white text-center rounded-lg">Track Order</a>
+        </div>
+    </div>
+</header>
+
+    <section class="py-24 px-6 max-w-4xl mx-auto text-center">
+        <span class="text-xs font-bold tracking-widest text-amber-800 uppercase block mb-3">Since 2026</span>
+        <h1 class="serif-font text-4xl sm:text-5xl text-stone-900 mb-6">Made From Nature, Crafted By Hand</h1>
+        <p class="text-stone-600 leading-relaxed mb-8">
+            Zylo ki shuruat is maqsad ke sath hui thi ke skin ko chemical-free banaya jaye. Hamare saare soaps bilkul organic tarkeeb se bante hain taake aapki jild natural tarike se narm o mulaim aur purkashish rahe. Hum sirf pure essential oils aur natural herbs ka istemal karte hain.
+        </p>
+        <div class="grid grid-cols-2 gap-6 max-w-lg mx-auto">
+            <div class="p-6 bg-white border border-stone-200 rounded-2xl shadow-sm">
+                <h3 class="font-bold text-stone-900">100% Organic</h3>
+                <p class="text-xs text-stone-500 mt-1">Made with organic base oils.</p>
+            </div>
+            <div class="p-6 bg-white border border-stone-200 rounded-2xl shadow-sm">
+                <h3 class="font-bold text-stone-900">No Parabens</h3>
+                <p class="text-xs text-stone-500 mt-1">Absolutely safe for sensitive skins.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/923001234567" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-50 flex items-center justify-center gap-2 font-medium text-sm">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.413 9.863-9.831.002-2.624-1.013-5.088-2.859-6.937C16.578 1.989 14.13 1.95 12.005 1.95 6.57 1.95 2.147 6.362 2.144 11.78c-.001 1.696.449 3.351 1.3 4.933l-.994 3.633 3.72-.975z"/></svg>
+        <span>Chat with us</span>
+    </a>
+
+    <script>
+    // Mobile Menu Toggle Script
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.onclick = () => menu.classList.toggle('hidden');
+</script>
+     <footer class="border-t border-stone-200 bg-stone-100 py-12 text-xs text-stone-500">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-3">
+                <h4 class="text-stone-900 font-bold text-sm serif-font tracking-widest">ZYLO</h4>
+                <p class="leading-relaxed">Premium organic & skincare soaps for everyone, made elegantly with natural ingredients.</p>
+            </div>
+            <div class="space-y-2">
+                <h4 class="text-stone-900 font-bold uppercase tracking-wider text-[11px]">Shop</h4>
+                <p><a href="produce.html" class="hover:text-amber-800 transition-colors">All Products</a></p>
+                <p><a href="#" class="hover:text-amber-800 transition-colors">New Arrivals</a></p>
+                <p><a href="#" class="hover:text-amber-800 transition-colors">Bestsellers</a></p>
+            </div>
+            <div class="space-y-2">
+                <h4 class="text-stone-900 font-bold uppercase tracking-wider text-[11px]">Company</h4>
+                <p><a href="about.html" class="hover:text-amber-800 transition-colors">About Us</a></p>
+                <p><a href="#" class="hover:text-amber-800 transition-colors">Privacy Policy</a></p>
+                <p><a href="#" class="hover:text-amber-800 transition-colors">Terms of Service</a></p>
+                <p><a href="#" class="hover:text-amber-800 transition-colors">Admin Dashboard</a></p>
+            </div>
+            <div class="space-y-2">
+                <h4 class="text-stone-900 font-bold uppercase tracking-wider text-[11px]">Connect</h4>
+                <p><a href="#" class="hover:text-amber-800 transition-colors">Instagram</a></p>
+                <p><a href="#" class="hover:text-amber-800 transition-colors">Facebook</a></p>
+                <p><a href="#" class="hover:text-amber-800 transition-colors">Twitter</a></p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-8 pt-6 border-t border-stone-200 text-center text-[11px] text-stone-400">
+            <p>&copy; 2026 ZYLO. All rights reserved. Luxury Skincare for Everyone.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

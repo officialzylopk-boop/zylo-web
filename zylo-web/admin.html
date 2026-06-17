@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Zylo Glow</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;450;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0d0d0d; }
+        .gold-text { color: #D4AF37; }
+        .gold-border { border-color: #D4AF37; }
+        .gold-bg { background-color: #D4AF37; }
+    </style>
+    <script>
+        // Security Gate: Protect page from direct access
+        if(localStorage.getItem('zylo_admin_auth') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body class="text-stone-300 min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Navbar -->
+    <header class="border-b border-stone-900 bg-black/40 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="text-xl font-bold tracking-widest gold-text">ZYLO GLOW</span>
+            </div>
+            <nav class="flex items-center gap-6 text-sm font-medium text-stone-400">
+                <a href="index.html" class="hover:text-white transition-colors">Home</a>
+                <a href="produce.html" class="hover:text-white transition-colors">Products</a>
+                <a href="about.html" class="hover:text-white transition-colors">About</a>
+                <a href="#" class="hover:text-white transition-colors">Contact</a>
+                <a href="admin.html" class="gold-text font-semibold">Admin</a>
+            </nav>
+            <div class="w-10"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-12 w-full flex-grow">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-white tracking-wide mb-2 uppercase">Admin Dashboard</h1>
+            <p class="text-stone-500 text-xs">Manage your lifecycle pipeline from Realtime Database</p>
+        </div>
+
+        <!-- Stats & Controls Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center mb-8">
+            <!-- Live Stats (Left) -->
+            <div class="space-y-1 text-sm font-medium">
+                <p class="text-stone-400 text-xs">Signed in as <span class="text-white font-semibold">officialzylo.pk@gmail.com</span></p>
+                <div class="grid grid-cols-2 gap-x-4 gap-y-1 mt-2 text-[11px] border-t border-stone-900 pt-2">
+                    <p class="text-stone-500">Filtered Orders: <span id="total-orders-count" class="text-white font-bold">0</span></p>
+                    <p class="text-stone-500">Filtered Sales: <span id="total-sales-amount" class="text-white font-bold">PKR 0</span></p>
+                </div>
+            </div>
+
+            <!-- Search Bar (Center) -->
+            <div>
+                <input type="text" id="search-input" placeholder="Search by name, phone or address..." class="w-full bg-[#161616] border border-stone-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-amber-500 transition-colors">
+            </div>
+
+            <!-- Filter & Signout (Right) -->
+            <div class="flex items-center justify-between md:justify-end gap-4">
+                <div class="w-full md:w-56">
+                    <label class="block text-[10px] uppercase font-bold text-stone-500 mb-1">Pipeline Filter</label>
+                    <select id="status-filter" class="w-full bg-[#161616] border border-stone-800 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-amber-500 cursor-pointer">
+                        <option value="all">All Orders</option>
+                        <option value="Pending">⏳ Pending</option>
+                        <option value="Processing">⚙️ Processing</option>
+                        <option value="Ready to Deliver">📦 Ready to Deliver</option>
+                        <option value="Completed">✅ Completed</option>
+                        <option value="Paid">💰 Paid</option>
+                    </select>
+                </div>
+                <button onclick="adminLogout()" class="border border-stone-800 text-stone-400 hover:gold-border hover:gold-text px-5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all mt-4 cursor-pointer">Sign Out</button>
+            </div>
+        </div>
+        
+
+        <!-- Orders Table Container -->
+        <div class="bg-[#161616]/40 border border-stone-800 rounded-xl overflow-hidden shadow-2xl">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-stone-800 text-[11px] font-bold uppercase tracking-wider gold-text bg-[#161616]">
+                            <th class="p-4">Order ID</th>
+                            <th class="p-4">Customer</th>
+                            <th class="p-4">Contact Info</th>
+                            <th class="p-4">Shipping Address</th>
+                            <th class="p-4">Items Summary</th>
+                            <th class="p-4">Qty</th>
+                            <th class="p-4">Total</th>
+                            <th class="p-4">Date</th>
+                            <th class="p-4">Order Pipeline Status</th>
+                            <th class="p-4 text-center">Action</th>
+                        </tr>
+                        
+                    </thead>
+                    <tbody id="orders-table-body" class="text-xs divide-y divide-stone-900">
+                        
+                        <tr>
+                            <td colspan="10" class="p-10 text-center text-stone-600 font-mono tracking-wide">Loading data streams...</td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-stone-900 bg-black/20 py-8 text-xs text-stone-600 mt-12">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-2">
+                <h4 class="gold-text font-bold tracking-widest text-xs uppercase">ZYLO</h4>
+                <p>Premium soap & skincare for everyone.</p>
+                <p>Handcrafted with natural ingredients.</p>
+            </div>
+            <div class="space-y-1">
+                <h4 class="text-stone-400 font-semibold mb-2">Shop</h4>
+                <p><a href="#" class="hover:text-stone-300">All Products</a></p>
+                <p><a href="#" class="hover:text-stone-300">New Arrivals</a></p>
+                <p><a href="#" class="hover:text-stone-300">Bestsellers</a></p>
+            </div>
+            <div class="space-y-1">
+                <h4 class="text-stone-400 font-semibold mb-2">Company</h4>
+                <p><a href="#" class="hover:text-stone-300">About Us</a></p>
+                <p><a href="#" class="hover:text-stone-300">Privacy Policy</a></p>
+                <p><a href="#" class="hover:text-stone-300">Terms of Service</a></p>
+            </div>
+            <div class="space-y-1">
+                <h4 class="text-stone-400 font-semibold mb-2">Connect</h4>
+                <p><a href="#" class="hover:text-stone-300">Instagram</a></p>
+                <p><a href="#" class="hover:text-stone-300">Facebook</a></p>
+                <p><a href="#" class="hover:text-stone-300">Twitter</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase Logic System -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBPbb16mw5koowrJaPA4D6MG-Yyrg9_liI",
+            authDomain: "zylo-store.firebaseapp.com",
+            databaseURL: "https://zylo-store-default-rtdb.firebaseio.com",
+            projectId: "zylo-store",
+            storageBucket: "zylo-store.firebasestorage.app",
+            messagingSenderId: "89360576006",
+            appId: "1:89360576006:web:3f9168edc387e93e101d87",
+            measurementId: "G-QQLG4E2QVY"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        const ordersRef = ref(database, 'soap_orders');
+
+        let allOrders = [];
+
+        // Global signout process
+        window.adminLogout = function() {
+            localStorage.removeItem('zylo_admin_auth');
+            window.location.href = 'login.html';
+        }
+
+        // Live stream incoming order hooks
+        onValue(ordersRef, (snapshot) => {
+            allOrders = [];
+            if (snapshot.exists()) {
+                snapshot.forEach((child) => {
+                    let data = child.val();
+                    // Fallback to 'Pending' if old order has no status or unrecognized status
+                    if (!data.status) {
+                        data.status = "Pending";
+                    }
+                    allOrders.push({
+                        id: child.key,
+                        ...data
+                    });
+                });
+            }
+            allOrders.reverse(); // New orders on top
+            processAndRender();
+        });
+
+        function processAndRender() {
+            const tbody = document.getElementById('orders-table-body');
+            const searchVal = document.getElementById('search-input').value.toLowerCase();
+            const filterVal = document.getElementById('status-filter').value;
+
+            let filtered = allOrders.filter(order => {
+                const nameMatch = (order.customerName || "").toLowerCase().includes(searchVal);
+                const phoneMatch = (order.customerPhone || "").toLowerCase().includes(searchVal);
+                const addrMatch = (order.customerAddress || "").toLowerCase().includes(searchVal);
+                const statusMatch = (filterVal === 'all' || order.status === filterVal);
+                return (nameMatch || phoneMatch || addrMatch) && statusMatch;
+            });
+
+            // Update statistical indicators
+            document.getElementById('total-orders-count').innerText = filtered.length;
+            let revenue = filtered.reduce((acc, current) => {
+                let numericPrice = parseInt((current.total || "0").replace(/[^0-9]/g, '')) || 0;
+                return acc + numericPrice;
+            }, 0);
+            document.getElementById('total-sales-amount').innerText = `PKR ${revenue.toLocaleString()}`;
+
+            if(filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="10" class="p-8 text-center text-stone-600 font-mono">No matching records found in this pipeline segment.</td></tr>`;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(order => {
+                let totalQty = (order.items || []).reduce((sum, item) => sum + (item.quantity || 1), 0);
+                let itemsList = (order.items || []).map(i => `${i.name} (x${i.quantity})`).join('<br>');
+                let shortId = order.id.slice(-6).toUpperCase();
+
+                
+
+                // Style logic matching status indicators
+                let selectColorStyle = "text-amber-500 border-stone-800";
+                if (order.status === "Processing") selectColorStyle = "text-sky-400 border-stone-800";
+                if (order.status === "Ready to Deliver") selectColorStyle = "text-purple-400 border-stone-800";
+                if (order.status === "Completed") selectColorStyle = "text-emerald-400 border-stone-800";
+
+               // Sirf EK BAAR 'html +=' likhen
+                html += `
+                    <tr class="hover:bg-stone-900/30 transition-colors">
+                        <td class="p-4 font-mono font-bold text-stone-500">#${shortId}</td>
+                        <td class="p-4 font-bold text-white">${order.customerName}</td>
+                        <td class="p-4 font-mono text-stone-400">${order.customerPhone}</td>
+                        <td class="p-4 text-stone-400 max-w-xs truncate" title="${order.customerAddress}">${order.customerAddress}</td>
+                        <td class="p-4 text-stone-300 leading-relaxed">${itemsList}</td>
+                        <td class="p-4 font-bold text-stone-400">${totalQty}</td>
+                        <td class="p-4 font-bold text-white">${order.total}</td>
+                        <td class="p-4 text-stone-500 whitespace-nowrap">${(order.timestamp || '').split(',')[0]}</td>
+                        <td class="p-4">
+                            <select onchange="updateOrderStatus('${order.id}', this.value)" class="bg-[#1a1a1a] border rounded-lg p-1.5 text-[11px] font-semibold focus:outline-none cursor-pointer ${selectColorStyle}">
+                                <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>⏳ Pending</option>
+                                <option value="Processing" ${order.status === 'Processing' ? 'selected' : ''}>⚙️ Processing</option>
+                                <option value="Ready to Deliver" ${order.status === 'Ready to Deliver' ? 'selected' : ''}>📦 Ready to Deliver</option>
+                                <option value="Completed" ${order.status === 'Completed' ? 'selected' : ''}>✅ Completed</option>
+                            </select>
+                        </td>
+                   <td class="p-4 text-center">
+    <div class="mb-2">
+        ${(order.paymentMethod === "COD") ? 
+            `<span class="text-stone-500 font-bold text-[9px]">COD</span>` : 
+            (order.paymentStatus === "Paid" ? 
+                `<span class="text-emerald-500 font-bold text-[9px]">PAID (${order.paymentMethod ? order.paymentMethod.toUpperCase() : 'ONLINE'})</span>` : 
+                `<button onclick="markAsPaid('${order.id}')" class="bg-emerald-600 text-white px-2 py-1 rounded text-[9px] font-bold cursor-pointer hover:bg-emerald-700">Verify ${order.paymentMethod ? order.paymentMethod : 'Payment'}</button>`
+            )
+        }
+    </div>
+    <button onclick="deleteOrder('${order.id}')" class="bg-red-950/20 text-red-400 hover:bg-red-900 hover:text-white border border-red-500/20 px-2.5 py-1.5 rounded-md text-[10px] font-semibold transition-all cursor-pointer">✕ Delete</button>
+</td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        // Realtime Firebase update state method
+        window.updateOrderStatus = function(id, newStatus) {
+            update(ref(database, `soap_orders/${id}`), { status: newStatus })
+            .then(() => {
+                console.log(`Order ${id} status altered to ${newStatus}`);
+            })
+            .catch((error) => {
+                alert("Status update failed: " + error.message);
+            });
+        }
+
+        window.deleteOrder = function(id) {
+            if(confirm("Kya aap waqai yeh order hamesha ke liye delete karna chahte hain?")) {
+                remove(ref(database, `soap_orders/${id}`));
+            }
+        }
+
+        window.markAsPaid = function(id) {
+    update(ref(database, `soap_orders/${id}`), { paymentStatus: "Paid" })
+    .then(() => {
+        alert("Payment verified!");
+    })
+    .catch((error) => {
+        alert("Error: " + error.message);
+    });
+}
+
+
+        document.getElementById('search-input').addEventListener('input', processAndRender);
+        document.getElementById('status-filter').addEventListener('change', processAndRender);
+    </script>
+</body>
+</html>

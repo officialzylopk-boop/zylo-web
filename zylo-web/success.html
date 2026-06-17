@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | Zylo Store</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Plus+Jakarta+Sans:wght@300;450;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; } 
+        .serif-font { font-family: 'Playfair Display', serif; }
+    </style>
+</head>
+<head>
+    <!-- SEO Tags -->
+    <meta name="description" content="Zylo offers premium handcrafted soap collections and skincare items. Buy luxury skincare online.">
+    <meta name="keywords" content="Zylo, Handcrafted Soap, Luxury Skincare, Natural Soap, Bulk Skincare Dealer, Organic Beauty">
+    <meta name="author" content="Zylo">
+    
+    <!-- Open Graph (Social Media Sharing ke liye) -->
+    <meta property="og:title" content="Zylo | Premium Soap & Skincare">
+    <meta property="og:description" content="Discover our luxury soap collection. Handcrafted for your daily refreshment.">
+    <meta property="og:type" content="website">
+</head>
+<body class="bg-stone-50 text-stone-850 antialiased min-h-screen flex flex-col justify-between">
+
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/70 border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        
+        <!-- Logo -->
+        <a href="index.html" class="text-3xl font-bold tracking-widest text-stone-900">ZYLO</a>
+
+        <!-- Desktop Menu (Hidden on Mobile) -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+            <a href="index.html" class="hover:text-amber-800">Home</a>
+            <a href="produce.html" class="hover:text-amber-800">Our Products</a>
+            <a href="about.html" class="hover:text-amber-800">Our Story</a>
+            <a href="checkout.html" class="hover:text-amber-800">Checkout</a>
+            <a href="wholesale.html" class="hover:text-amber-800">Wholesale</a>
+            <a href="track.html" class="bg-amber-800 text-white px-4 py-2 rounded-lg hover:bg-stone-900">Track</a>
+        </nav>
+
+        <!-- Mobile Menu Button (Visible only on Mobile) -->
+        <button id="menu-btn" class="md:hidden p-2 text-stone-900">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+
+        <!-- Mobile Menu Dropdown (Initially Hidden) -->
+        <div id="mobile-menu" class="hidden absolute top-20 left-0 w-full bg-white border-b border-stone-200 p-6 flex-col gap-4 shadow-xl">
+            <a href="index.html" class="block py-2">Home</a>
+            <a href="produce.html" class="block py-2">Our Products</a>
+            <a href="about.html" class="block py-2">Our Story</a>
+            <a href="checkout.html" class="block py-2">Checkout</a>
+            <a href="wholesale.html" class="block py-2">Wholesale</a>
+            <a href="track.html" class="block py-2 bg-amber-800 text-white text-center rounded-lg">Track Order</a>
+        </div>
+    </div>
+</header>
+    <main class="max-w-xl mx-auto px-6 py-16 text-center flex-grow flex flex-col justify-center items-center">
+        
+        <div class="w-16 h-16 bg-emerald-50 border border-emerald-200 rounded-full flex items-center justify-center mb-6 shadow-xs animate-bounce">
+            <svg class="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+        </div>
+
+        <h1 class="serif-font text-3xl font-bold text-stone-900 mb-2">
+            Shukriya, <span id="cust-name" class="text-amber-800">Customer</span>!
+        </h1>
+        <p class="text-stone-500 text-sm max-w-sm leading-relaxed mb-8">
+            Aapka order humein mil gaya hai aur backend par register ho chuka hai. Hum jald hi aapse rabta karenge.
+        </p>
+
+        <div class="w-full bg-white border border-stone-200 rounded-3xl p-6 shadow-sm space-y-4 mb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-stone-400 block">Your Tracking / Order ID</span>
+            <div id="tracking-id-display" class="text-lg md:text-xl font-mono font-bold bg-stone-50 border border-stone-200 py-3 px-4 rounded-xl text-stone-900 select-all cursor-pointer hover:bg-stone-100 transition-colors break-all" title="Click to copy">
+                Loading...
+            </div>
+            <p class="text-[11px] text-stone-400 leading-normal">
+                💡 Is ID ko apne paas save kar lein. WhatsApp par help lete waqt ya parcel track karte waqt yeh kaam aayegi. (Click to copy)
+            </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 w-full">
+            <a href="index.html" class="flex-1 bg-stone-900 hover:bg-amber-800 text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider text-center transition-colors">
+                Continue Shopping
+            </a>
+            <a href="https://wa.me/923001234567" target="_blank" class="flex-1 bg-white border border-stone-300 text-stone-700 font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider text-center hover:bg-stone-50 transition-colors">
+                Contact Support
+            </a>
+            
+        </div>
+    
+    </main>
+
+    <footer class="border-t border-stone-200 bg-stone-100 py-6 text-center text-xs text-stone-400">
+        <p>&copy; 2026 ZYLO Store. All Rights Reserved.</p>
+    </footer>
+<script>
+    // Mobile Menu Toggle Script
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.onclick = () => menu.classList.toggle('hidden');
+</script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const trackingID = urlParams.get('id');
+        const nameData = urlParams.get('name');
+
+        if(trackingID) {
+            document.getElementById('tracking-id-display').innerText = trackingID;
+        } else {
+            document.getElementById('tracking-id-display').innerText = "ID Not Found";
+        }
+
+        if(nameData) {
+            document.getElementById('cust-name').innerText = decodeURIComponent(nameData);
+        }
+
+        // Click to Copy Logic
+        document.getElementById('tracking-id-display').addEventListener('click', function() {
+            if(this.innerText !== 'ID Not Found') {
+                navigator.clipboard.writeText(this.innerText);
+                alert("Tracking ID copy ho gayi!");
+            }
+        });
+    </script>
+</body>
+</html>
